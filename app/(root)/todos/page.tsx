@@ -91,7 +91,10 @@ const TodosPage = () => {
             <Container maxWidth="xl">
                 <Grid container spacing={2} sx={{ mt: 5, display: 'flex', justifyContent: 'center' }}>
                     <Grid item xs={12}>
-                        <Button color="primary" onClick={() => { setOpen(true); }} variant="outlined">Create Todo</Button>
+                        <Button color="primary" onClick={(e) => {
+                            e.currentTarget.blur();  // remove focus
+                            setOpen(true);
+                        }} variant="outlined">Create Todo</Button>
                     </Grid>
                     <DndContext sensors={sensors} onDragEnd={(event) => { handleDragEnd(event); }}>
                         <SortableContext items={todos.map((todo) => todo.id)}>
